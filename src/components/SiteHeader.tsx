@@ -137,27 +137,44 @@ export function SiteHeader() {
           {open ? "Close" : "Menu"}
         </button>
       </div>
-      {open && (
-        <div
-          id="mobile-menu"
-          className="md:hidden border-t border-border px-6 py-6 flex flex-col gap-5 text-sm uppercase tracking-[0.2em]"
-        >
-          {nav.map((item) => {
-            const active = pathname === item.to;
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                onClick={() => setOpen(false)}
-                aria-current={active ? "page" : undefined}
-                className={active ? "text-foreground font-bold" : "text-muted-foreground"}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
+      {/* Always mounted so the panel can animate; `inert` keeps it out of reach when closed. */}
+      <div
+        id="mobile-menu"
+        inert={!open}
+        className={
+          "md:hidden grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none " +
+          (open ? "grid-rows-[1fr]" : "grid-rows-[0fr]")
+        }
+      >
+        <div className="overflow-hidden">
+          <div
+            className={
+              "border-t px-6 py-6 flex flex-col gap-5 text-sm uppercase tracking-[0.2em] transition-colors duration-500 " +
+              (open ? "border-border" : "border-transparent")
+            }
+          >
+            {nav.map((item, i) => {
+              const active = pathname === item.to;
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setOpen(false)}
+                  aria-current={active ? "page" : undefined}
+                  style={{ transitionDelay: open ? `${80 + i * 55}ms` : "0ms" }}
+                  className={
+                    "transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none " +
+                    (open ? "opacity-100 translate-y-0 " : "opacity-0 -translate-y-2 ") +
+                    (active ? "text-foreground font-bold" : "text-muted-foreground")
+                  }
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </div>
         </div>
-      )}
+      </div>
     </nav>
   );
 }

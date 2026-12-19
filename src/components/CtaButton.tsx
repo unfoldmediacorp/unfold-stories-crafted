@@ -1,5 +1,6 @@
 import { Link, type LinkProps } from "@tanstack/react-router";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
+import { useMagnetic } from "@/hooks/use-magnetic";
 
 type Variant = "solid" | "outline" | "ghost";
 type Size = "md" | "lg";
@@ -46,6 +47,18 @@ type CommonProps = {
   children: ReactNode;
 };
 
+/** Thin indeterminate bar along the bottom edge while a request is in flight. */
+function Progress() {
+  return (
+    <span
+      aria-hidden="true"
+      className="cta-progress pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden"
+    >
+      <span className="cta-progress-bar block h-full w-2/5 bg-current opacity-70" />
+    </span>
+  );
+}
+
 export function CtaLink({
   to,
   variant = "solid",
@@ -55,8 +68,10 @@ export function CtaLink({
   children,
   ...rest
 }: CommonProps & LinkProps) {
+  const ref = useMagnetic<HTMLAnchorElement>();
   return (
     <Link
+      ref={ref}
       to={to}
       data-cursor="button"
       className={`${base} ${sizes[size]} ${variants[variant]} ${className}`}
@@ -75,8 +90,10 @@ export function CtaAnchor({
   children,
   ...rest
 }: CommonProps & AnchorHTMLAttributes<HTMLAnchorElement>) {
+  const ref = useMagnetic<HTMLAnchorElement>();
   return (
     <a
+      ref={ref}
       data-cursor="button"
       className={`${base} ${sizes[size]} ${variants[variant]} ${className}`}
       {...rest}
@@ -91,16 +108,21 @@ export function CtaButton({
   size = "md",
   withArrow = true,
   className = "",
+  loading = false,
   children,
   ...rest
-}: CommonProps & ButtonHTMLAttributes<HTMLButtonElement>) {
+}: CommonProps & ButtonHTMLAttributes<HTMLButtonElement> & { loading?: boolean }) {
+  const ref = useMagnetic<HTMLButtonElement>();
   return (
     <button
+      ref={ref}
       data-cursor="button"
+      aria-busy={loading || undefined}
       className={`${base} ${sizes[size]} ${variants[variant]} ${className}`}
       {...rest}
     >
       <Inner withArrow={withArrow}>{children}</Inner>
+      {loading && <Progress />}
     </button>
   );
 }
