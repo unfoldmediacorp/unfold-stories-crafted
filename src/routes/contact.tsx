@@ -150,6 +150,21 @@ function ContactPage() {
                 aria-live="polite"
                 className="focus:outline-none"
               >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 48 48"
+                  width="48"
+                  height="48"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="text-accent-ink mb-6"
+                >
+                  <circle cx="24" cy="24" r="22" className="check-ring" />
+                  <path d="M14 25 L21 32 L34 17" className="check-path" />
+                </svg>
                 <span className="label label-eyebrow text-accent-ink block mb-6">Received</span>
                 <h2 className="font-display text-3xl md:text-4xl tracking-tighter mb-6">
                   Thank you.
@@ -211,7 +226,13 @@ function ContactPage() {
                     {error}
                   </p>
                 )}
-                <CtaButton type="submit" size="lg" className="mt-4" disabled={loading}>
+                <CtaButton
+                  type="submit"
+                  size="lg"
+                  className="mt-4"
+                  disabled={loading}
+                  loading={loading}
+                >
                   {loading ? "Sending..." : "Send enquiry"}
                 </CtaButton>
               </form>

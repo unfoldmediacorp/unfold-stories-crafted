@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
 import { Reveal } from "@/components/Reveal";
+import { TextDecode } from "@/components/TextDecode";
 import { CtaLink } from "@/components/CtaButton";
 import heroImg from "@/assets/hero.jpg";
 import { BackgroundVideo } from "@/components/BackgroundVideo";
@@ -88,7 +89,9 @@ function HomePage() {
         <div className="max-w-[1400px] mx-auto grid grid-cols-12 gap-4 md:gap-6 items-end">
           <h1 className="col-span-12 lg:col-span-8 font-display font-semibold text-[clamp(2.75rem,7vw,5.75rem)] leading-[0.9] tracking-tight">
             <span className="title-mask">
-              <em className="title-line font-normal">Unfolding</em>
+              <em className="title-line font-normal">
+                <TextDecode text="Unfolding" delay={700} />
+              </em>
             </span>
             <span className="title-mask">
               <span className="title-line [animation-delay:120ms]">Your Vision.</span>

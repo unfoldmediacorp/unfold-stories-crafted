@@ -239,6 +239,53 @@
   }
 }
 
+/* Contact form: indeterminate progress on the submit button, and the tick
+   drawn on the confirmation. Static (and fully drawn) for reduced motion. */
+.check-ring,
+.check-path {
+  stroke-dasharray: 140;
+  stroke-dashoffset: 0;
+}
+.check-path {
+  stroke-dasharray: 30;
+}
+.cta-progress-bar {
+  transform: translateX(80%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cta-progress-bar {
+    animation: cta-progress 1200ms var(--ease-studio) infinite;
+  }
+  .check-ring {
+    animation: check-draw-ring 700ms var(--ease-studio) both;
+  }
+  .check-path {
+    animation: check-draw 500ms var(--ease-studio) 450ms both;
+  }
+}
+
+@keyframes cta-progress {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes check-draw-ring {
+  from {
+    stroke-dashoffset: 140;
+  }
+}
+
+@keyframes check-draw {
+  from {
+    stroke-dashoffset: 30;
+  }
+}
+
 @keyframes title-rise {
   from {
     transform: translate3d(0, 110%, 0);
