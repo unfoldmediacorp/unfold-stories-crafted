@@ -43,13 +43,14 @@ function pickSource(sources: ResolvedSource[]): ResolvedSource | null {
 }
 
 /**
- * Poster-first background video.
+ * Video-first background video.
  *
- * The poster <img> is always in the DOM and is what the page paints first; the
- * <video> fades in over it only once it can actually play. Every failure path —
- * no media origin configured, no playable rendition, a decode or network error,
- * autoplay blocked, reduced-motion, save-data — resolves to "poster stays
- * visible", so the layout never shifts and a broken player is never shown.
+ * While the video loads, the container shows only its own background, so no
+ * stand-in image flashes before the footage. The poster <img> stays in the DOM
+ * (for alt text) but is invisible unless the video will not play: no media
+ * origin configured, no playable rendition, a decode or network error,
+ * reduced-motion, save-data. In those cases the poster is revealed, so the
+ * layout never shifts and a broken player is never shown.
  *
  * The <video> is aria-hidden because it is a moving version of the poster; the
  * poster's alt text carries the description for assistive tech.
@@ -72,12 +73,20 @@ export function BackgroundVideo({
   const [src, setSrc] = useState<string | null>(null);
   const [canPlay, setCanPlay] = useState(false);
   const [failed, setFailed] = useState(false);
+  // True once we know the video will not be used, so the poster is revealed.
+  const [posterOnly, setPosterOnly] = useState(false);
 
   useEffect(() => {
-    if (!hasSources) return;
+    if (!hasSources) {
+      setPosterOnly(true);
+      return;
+    }
 
     // Anyone who asked for reduced motion keeps the still frame.
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      setPosterOnly(true);
+      return;
+    }
 
     // Save-Data / effective connection type: skip video on metered or slow links.
     const connection = (
@@ -85,13 +94,19 @@ export function BackgroundVideo({
         connection?: { saveData?: boolean; effectiveType?: string };
       }
     ).connection;
-    if (connection?.saveData) return;
-    if (connection?.effectiveType && /(^|-)2g$/.test(connection.effectiveType)) return;
+    if (
+      connection?.saveData ||
+      (connection?.effectiveType && /(^|-)2g$/.test(connection.effectiveType))
+    ) {
+      setPosterOnly(true);
+      return;
+    }
 
     const start = () => {
       const chosen = pickSource(sources);
-      // No rendition this browser can decode: keep the poster.
+      // No rendition this browser can decode: show the poster.
       if (chosen) setSrc(chosen.src);
+      else setPosterOnly(true);
     };
 
     if (priority) {
@@ -141,6 +156,7 @@ export function BackgroundVideo({
         src={poster}
         alt={alt}
         className="absolute inset-0 h-full w-full object-cover"
+        style={{ opacity: posterOnly || failed ? 1 : 0 }}
         {...(priority
           ? { fetchPriority: "high" as const, decoding: "sync" as const }
           : { loading: "lazy" as const, decoding: "async" as const })}
