@@ -137,7 +137,7 @@ function HomePage() {
             </h2>
             <Link
               to="/services"
-              className="text-[15px] text-foreground transition-colors duration-200 hover:text-muted-foreground"
+              className="text-[15px] text-accent-ink transition-colors duration-200 hover:text-foreground"
             >
               All services
             </Link>
@@ -170,7 +170,7 @@ function HomePage() {
             </p>
             <Link
               to="/work"
-              className="text-[15px] text-foreground transition-colors duration-200 hover:text-muted-foreground"
+              className="text-[15px] text-accent-ink transition-colors duration-200 hover:text-foreground"
             >
               The archive
             </Link>

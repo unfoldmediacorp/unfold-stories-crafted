@@ -85,7 +85,7 @@ function ProcessPage() {
           {steps.map((s, i) => (
             <Reveal key={s.n} delay={i * 60}>
               <li className="grid grid-cols-12 gap-6 border-t border-border py-14 md:py-20 last:border-b">
-                <div className="col-span-12 md:col-span-2 label label-eyebrow text-muted-foreground">
+                <div className="col-span-12 md:col-span-2 label label-eyebrow text-accent-ink">
                   Step {s.n}.
                 </div>
                 <div className="col-span-12 md:col-span-5">

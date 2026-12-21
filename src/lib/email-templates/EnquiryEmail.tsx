@@ -77,7 +77,7 @@ const container = {
 };
 
 const heading = {
-  fontFamily: "Newsreader, Georgia, serif",
+  fontFamily: "Playfair Display, Georgia, serif",
   fontSize: "28px",
   fontWeight: 600,
   margin: "0 0 16px",

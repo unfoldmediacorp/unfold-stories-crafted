@@ -25,7 +25,7 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
   return (
     <div className="flex min-h-dvh items-center justify-center bg-background px-6">
       <div className="max-w-md text-center">
-        <span className="label label-eyebrow text-muted-foreground block mb-8">Error</span>
+        <span className="label label-eyebrow text-accent-ink block mb-8">Error</span>
         <h1 className="font-display font-semibold text-3xl md:text-4xl tracking-tighter mb-8">
           Something interrupted the reel.
         </h1>
@@ -85,7 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         // Inter 300 was requested but nothing uses `font-light`; dropping it
         // saves a font file on first paint. Keep the rest in step with the
         // weights actually used in styles.css and the routes.
-        href: "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap",
       },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
