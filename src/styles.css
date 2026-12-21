@@ -246,9 +246,9 @@
 
 /* The frame comes into focus as the work does. */
 .reel-raw {
-  filter: blur(26px) brightness(0.45) saturate(0.6);
+  filter: blur(10px) brightness(0.62) saturate(0.75);
   /* Overscan so the blur never pulls in the monitor's black edge. */
-  transform: scale(1.15);
+  transform: scale(1.06);
 }
 .reel:not([data-stage="0"]) .reel-raw {
   transform: scale(1);
@@ -257,17 +257,20 @@
   opacity: 0;
 }
 .reel[data-stage="2"] .reel-raw {
-  filter: grayscale(1) contrast(1.9) brightness(1.1);
+  /* A soft, desaturated pull with a cool cast, like a monochrome-leaning
+     look test, instead of a hard black and white. */
+  filter: saturate(0.3) contrast(1.12) brightness(1.02) sepia(0.12) hue-rotate(170deg);
 }
 .reel[data-stage="3"] .reel-raw,
 .reel[data-stage="4"] .reel-raw,
 .reel[data-stage="5"] .reel-raw {
-  /* Flat log: lifted blacks, little saturation. */
-  filter: saturate(0.3) contrast(0.62) brightness(1.12);
+  /* Flat log: gently lifted blacks and muted colour, still readable. */
+  filter: saturate(0.55) contrast(0.8) brightness(1.06);
 }
 
 .reel-grade {
-  filter: saturate(1.12) contrast(1.06);
+  /* A restrained grade: richer colour, deeper blacks, a touch of warmth. */
+  filter: saturate(1.1) contrast(1.12) brightness(0.98) sepia(0.08);
   clip-path: inset(0 calc((1 - var(--wipe)) * 100%) 0 0);
 }
 
