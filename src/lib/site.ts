@@ -6,7 +6,7 @@
  * differs from the default below.
  */
 export const SITE_URL = (
-  (import.meta.env.VITE_SITE_URL as string | undefined) ?? "https://unfoldmediacorp.com"
+  (import.meta.env.VITE_SITE_URL as string | undefined) ?? "https://www.unfoldmediacorp.com"
 ).replace(/\/+$/, "");
 
 /** Joins a route path onto the canonical origin. */

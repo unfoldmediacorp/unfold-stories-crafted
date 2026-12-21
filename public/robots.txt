@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://unfoldmediacorp.com/sitemap.xml
+Sitemap: https://www.unfoldmediacorp.com/sitemap.xml
