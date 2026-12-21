@@ -229,6 +229,7 @@ function ContactPage() {
                 <CtaButton
                   type="submit"
                   size="lg"
+                  withArrow
                   className="mt-4"
                   disabled={loading}
                   loading={loading}

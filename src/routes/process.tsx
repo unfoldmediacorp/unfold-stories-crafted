@@ -105,11 +105,10 @@ function ProcessPage() {
 
       <section className="py-24 md:py-32 px-6 text-center border-t border-border bg-muted/60">
         <Reveal>
-          <span className="label label-eyebrow text-accent-ink block mb-6">Ready when you are</span>
           <h2 className="font-display font-semibold text-3xl md:text-5xl mb-12 tracking-tighter">
             Start with a conversation.
           </h2>
-          <CtaLink to="/contact" size="lg">
+          <CtaLink to="/contact" size="lg" withArrow>
             Get in touch
           </CtaLink>
         </Reveal>

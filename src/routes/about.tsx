@@ -107,10 +107,7 @@ function AboutPage() {
       <section className="bg-foreground text-background py-24 md:py-32 px-6">
         <div className="max-w-4xl mx-auto">
           <Reveal>
-            <span className="label label-eyebrow text-accent block mb-8">
-              A note from the founder
-            </span>
-            <blockquote className="font-display text-2xl md:text-4xl italic leading-[1.1] tracking-tighter mb-10 text-pretty">
+            <blockquote className="font-display text-2xl md:text-4xl leading-[1.1] tracking-tighter mb-10 text-pretty">
               “Every brand deserves to be expressed, not just advertised. Express it with creativity
               and purpose, and the right people will find it. The right audience always leads to the
               right opportunities.”
@@ -124,7 +121,6 @@ function AboutPage() {
       <section className="py-24 md:py-32 px-6 border-t border-border">
         <div className="max-w-[1400px] mx-auto grid grid-cols-12 gap-6">
           <Reveal className="col-span-12 lg:col-span-4">
-            <span className="label label-eyebrow text-accent-ink block mb-6">Studio Culture</span>
             <h2 className="font-display font-semibold text-3xl md:text-4xl tracking-tighter leading-[0.95]">
               Small crews.
               <br />
@@ -173,7 +169,7 @@ function AboutPage() {
           <h2 className="font-display font-semibold text-3xl md:text-5xl mb-12 tracking-tighter">
             Work with us.
           </h2>
-          <CtaLink to="/contact" size="lg">
+          <CtaLink to="/contact" size="lg" withArrow>
             Start a Project
           </CtaLink>
         </Reveal>

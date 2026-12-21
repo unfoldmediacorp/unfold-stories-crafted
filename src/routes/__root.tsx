@@ -11,27 +11,11 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL, studioJsonLd } from "../lib/site";
-import { CtaAnchor, CtaButton, CtaLink } from "../components/CtaButton";
+import { CtaAnchor, CtaButton } from "../components/CtaButton";
 import { CustomCursor } from "../components/CustomCursor";
 import { LoadingScreen } from "../components/LoadingScreen";
+import { NotFound } from "../components/NotFound";
 import { PageTransition } from "../components/PageTransition";
-
-function NotFoundComponent() {
-  return (
-    <div className="flex min-h-dvh items-center justify-center bg-background px-6">
-      <div className="max-w-md text-center">
-        <span className="label label-eyebrow text-accent-ink block mb-8">404 / Off script</span>
-        <h1 className="font-display font-semibold text-3xl md:text-4xl tracking-tighter mb-8">
-          This page hasn't been filmed.
-        </h1>
-        <p className="text-sm text-muted-foreground mb-12">
-          The URL you followed doesn't exist in our archive.
-        </p>
-        <CtaLink to="/">Return home</CtaLink>
-      </div>
-    </div>
-  );
-}
 
 function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
@@ -119,7 +103,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   }),
   shellComponent: RootShell,
   component: RootComponent,
-  notFoundComponent: NotFoundComponent,
+  notFoundComponent: NotFound,
   errorComponent: ErrorComponent,
 });
 

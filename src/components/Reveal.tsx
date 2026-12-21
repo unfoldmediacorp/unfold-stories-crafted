@@ -19,6 +19,11 @@ type RevealProps = {
   duration?: number;
   /** Vertical translate distance in px. Defaults to 24px. */
   distance?: number;
+  /**
+   * Opt in to the scroll-triggered fade and rise. Off by default: motion is
+   * reserved for the hero, so below-the-fold content renders in place.
+   */
+  animate?: boolean;
 };
 
 export function Reveal({
@@ -28,14 +33,16 @@ export function Reveal({
   className = "",
   duration = 700,
   distance = 24,
+  animate = false,
 }: RevealProps) {
   const ref = useRef<HTMLElement | null>(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(!animate);
   // Once the transition has run, drop the compositor hint. Leaving
   // will-change on every revealed block permanently costs a layer each.
-  const [settled, setSettled] = useState(false);
+  const [settled, setSettled] = useState(!animate);
 
   useEffect(() => {
+    if (!animate) return;
     const node = ref.current;
     if (!node) return;
 
@@ -60,7 +67,7 @@ export function Reveal({
     );
     io.observe(node);
     return () => io.disconnect();
-  }, []);
+  }, [animate]);
 
   useEffect(() => {
     if (!visible || settled) return;
@@ -69,6 +76,13 @@ export function Reveal({
   }, [visible, settled, delay, duration]);
 
   const Component = Tag as ElementType;
+  if (!animate) {
+    return (
+      <Component ref={ref as never} className={className}>
+        {children}
+      </Component>
+    );
+  }
   return (
     <Component
       ref={ref as never}

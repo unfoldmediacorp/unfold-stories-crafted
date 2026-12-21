@@ -103,7 +103,9 @@ function HomePage() {
               business.
             </p>
             <div className="flex flex-wrap gap-4">
-              <CtaLink to="/contact">Start a Project</CtaLink>
+              <CtaLink to="/contact" withArrow>
+                Start a Project
+              </CtaLink>
               <CtaLink to="/process" variant="outline">
                 Explore Our Process
               </CtaLink>
@@ -127,7 +129,6 @@ function HomePage() {
       {/* Who We Are */}
       <section className="py-24 md:py-32 px-6 border-y border-border">
         <Reveal className="max-w-3xl mx-auto text-center">
-          <span className="label label-eyebrow text-accent-ink mb-8 block">The Studio</span>
           <p className="font-display text-2xl md:text-3xl leading-snug text-pretty">
             Unfold Media Corp is built under one single conviction: that every brand has a vision, a
             purpose and a story to tell. We help them say it with purpose and craft.
@@ -144,18 +145,15 @@ function HomePage() {
               to="/services"
               className="label text-muted-foreground hover:text-accent-ink transition-colors"
             >
-              All →
+              All
             </Link>
           </div>
           <ul>
             {services.map((s, i) => (
               <Reveal key={s} delay={i * 60}>
                 <li className="flex justify-between items-baseline border-b border-border py-5 group">
-                  <span className="font-display text-2xl md:text-3xl transition-all duration-500 group-hover:italic group-hover:pl-3 group-hover:text-accent-ink">
+                  <span className="font-display text-2xl md:text-3xl transition-colors duration-300 group-hover:text-accent-ink">
                     {s}
-                  </span>
-                  <span className="label text-muted-foreground">
-                    {String(i + 1).padStart(2, "0")}
                   </span>
                 </li>
               </Reveal>
@@ -170,7 +168,7 @@ function HomePage() {
               to="/process"
               className="label text-muted-foreground hover:text-accent-ink transition-colors"
             >
-              Full process →
+              Full process
             </Link>
           </div>
           <div className="space-y-10">
@@ -202,7 +200,7 @@ function HomePage() {
               to="/work"
               className="label text-muted-foreground hover:text-accent-ink transition-colors"
             >
-              The archive →
+              The archive
             </Link>
           </div>
           <Reveal className="border-t border-border pt-14 grid grid-cols-12 gap-6">

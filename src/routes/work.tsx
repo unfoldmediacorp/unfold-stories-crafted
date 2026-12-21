@@ -94,7 +94,7 @@ function WorkPage() {
         {visible.length === 0 ? (
           <Reveal className="border border-border py-24 md:py-40 flex flex-col items-center justify-center text-center bg-muted/40">
             <span className="label label-eyebrow text-accent-ink mb-8">In Production</span>
-            <p className="font-display text-3xl md:text-4xl italic tracking-tighter text-subtle mb-6">
+            <p className="font-display text-3xl md:text-4xl tracking-tighter text-subtle mb-6">
               Silence before the symphony.
             </p>
             <p className="text-sm max-w-md text-muted-foreground leading-relaxed mb-10">
@@ -135,7 +135,7 @@ function WorkCard({ project }: { project: Project }) {
         )}
       </figure>
       <div className="flex items-baseline justify-between gap-4">
-        <h3 className="font-display text-2xl italic tracking-tighter group-hover:text-accent-ink transition-colors">
+        <h3 className="font-display text-2xl tracking-tighter group-hover:text-accent-ink transition-colors">
           {project.title}
         </h3>
         <span className="label text-muted-foreground shrink-0">{project.year}</span>

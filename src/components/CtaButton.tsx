@@ -8,7 +8,7 @@ type Size = "md" | "lg";
 const base =
   "group/cta relative inline-flex items-center gap-3 text-[13px] uppercase tracking-[0.22em] font-medium " +
   "transition-[transform,background-color,color,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] " +
-  "will-change-transform hover:-translate-y-[1px] hover:scale-[1.02] active:scale-[0.99] " +
+  "hover:-translate-y-[1px] active:scale-[0.99] " +
   "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 const sizes: Record<Size, string> = {
@@ -63,7 +63,7 @@ export function CtaLink({
   to,
   variant = "solid",
   size = "md",
-  withArrow = true,
+  withArrow = false,
   className = "",
   children,
   ...rest
@@ -85,7 +85,7 @@ export function CtaLink({
 export function CtaAnchor({
   variant = "solid",
   size = "md",
-  withArrow = true,
+  withArrow = false,
   className = "",
   children,
   ...rest
@@ -106,7 +106,7 @@ export function CtaAnchor({
 export function CtaButton({
   variant = "solid",
   size = "md",
-  withArrow = true,
+  withArrow = false,
   className = "",
   loading = false,
   children,

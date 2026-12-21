@@ -114,7 +114,7 @@ function ServicesPage() {
           <h2 className="font-display font-semibold text-3xl md:text-5xl mb-12 tracking-tighter">
             Have a project in mind?
           </h2>
-          <CtaLink to="/contact" size="lg">
+          <CtaLink to="/contact" size="lg" withArrow>
             Start a Project
           </CtaLink>
         </Reveal>
