@@ -21,7 +21,7 @@ const variants: Record<Variant, string> = {
   solid: "bg-foreground text-background hover:bg-foreground/85",
   outline:
     "border border-foreground/25 bg-transparent text-foreground hover:border-foreground/60 hover:bg-foreground/[0.04]",
-  ghost: "text-foreground hover:text-accent-ink",
+  ghost: "text-foreground hover:text-muted-foreground",
   // For dark surfaces: the hero film and the theatre band.
   light: "bg-theatre-foreground text-theatre hover:bg-white",
   "outline-light":

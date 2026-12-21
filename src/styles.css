@@ -36,7 +36,7 @@
   --color-theatre-muted: var(--theatre-muted);
   --color-theatre-line: var(--theatre-line);
 
-  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --font-display: "Newsreader", ui-serif, Georgia, serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
@@ -202,7 +202,7 @@
   /* Hero title card.
      Each headline line rises out of its own mask, the way a title lifts into
      frame. This is the page's one entrance. The masks carry bottom padding so
-     Playfair descenders are not clipped. */
+     display-serif descenders are not clipped. */
   .title-mask {
     display: block;
     overflow: hidden;
@@ -512,7 +512,7 @@
   }
 
   /* Chalk write-on: wipe left to right. Negative insets leave room for
-     Playfair descenders and the italic overhang. */
+     display-serif descenders and the italic overhang. */
   .chalk-line {
     animation: chalk-write 750ms var(--ease-studio) 900ms both;
   }
@@ -677,4 +677,3 @@
     transform: translate3d(0, 0, 0);
   }
 }
-

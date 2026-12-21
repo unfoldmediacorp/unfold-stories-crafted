@@ -76,10 +76,10 @@ function WorkPage() {
                   key={f}
                   onClick={() => setActive(f)}
                   aria-pressed={isActive}
-                  className={`text-[13px] uppercase tracking-[0.16em] transition-colors ${
+                  className={`text-[15px] transition-colors ${
                     isActive
-                      ? "text-foreground font-bold"
-                      : "text-muted-foreground hover:text-accent-ink"
+                      ? "text-foreground font-medium"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {f}
@@ -92,19 +92,14 @@ function WorkPage() {
 
       <section className="max-w-[1400px] mx-auto px-6 py-12 md:py-16 pb-24 md:pb-32">
         {visible.length === 0 ? (
-          <Reveal className="border border-border py-24 md:py-40 flex flex-col items-center justify-center text-center bg-muted/40">
-            <span className="label label-eyebrow text-accent-ink mb-8">In Production</span>
-            <p className="font-display text-3xl md:text-4xl tracking-tighter text-subtle mb-6">
-              Silence before the symphony.
-            </p>
-            <p className="text-sm max-w-md text-muted-foreground leading-relaxed mb-10">
-              Our first collection of stories is currently in production. When the archive opens, it
-              will live here.
+          <div className="max-w-xl">
+            <p className="font-display text-3xl md:text-4xl tracking-tight leading-[1.15] mb-8 text-pretty">
+              Our first collection is in production.
             </p>
             <CtaLink to="/contact" variant="outline">
               Enquire about upcoming work
             </CtaLink>
-          </Reveal>
+          </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
             {visible.map((p) => (
@@ -126,7 +121,7 @@ function WorkCard({ project }: { project: Project }) {
             src={project.cover}
             alt={project.title}
             loading="lazy"
-            className="w-full h-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.03]"
+            className="w-full h-full object-cover transition-opacity duration-300 group-hover:opacity-90"
           />
         ) : (
           <div className="w-full h-full grid place-items-center text-subtle label">
@@ -135,7 +130,7 @@ function WorkCard({ project }: { project: Project }) {
         )}
       </figure>
       <div className="flex items-baseline justify-between gap-4">
-        <h3 className="font-display text-2xl tracking-tighter group-hover:text-accent-ink transition-colors">
+        <h3 className="font-display text-2xl tracking-tighter transition-colors">
           {project.title}
         </h3>
         <span className="label text-muted-foreground shrink-0">{project.year}</span>

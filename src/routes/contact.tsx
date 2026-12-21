@@ -100,7 +100,7 @@ function ContactPage() {
               <MapPin
                 size={18}
                 strokeWidth={1.5}
-                className="shrink-0 mt-1.5 text-accent-ink"
+                className="shrink-0 mt-1.5 text-muted-foreground"
                 aria-hidden="true"
               />
               <p className="font-display font-semibold text-2xl leading-snug">
@@ -118,10 +118,10 @@ function ContactPage() {
               <li>
                 <a
                   href="mailto:unfoldmediacorp@gmail.com"
-                  className="group inline-flex items-center gap-3 hover:text-accent-ink transition-colors"
+                  className="group inline-flex items-center gap-3 transition-colors"
                 >
-                  <Mail size={18} strokeWidth={1.5} className="shrink-0 text-accent-ink" />
-                  <span className="border-b border-border pb-1 group-hover:border-accent-ink transition-colors">
+                  <Mail size={18} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />
+                  <span className="border-b border-border pb-1 group-hover:border-foreground transition-colors">
                     unfoldmediacorp@gmail.com
                   </span>
                 </a>
@@ -129,9 +129,9 @@ function ContactPage() {
               <li>
                 <a
                   href="tel:+917418898911"
-                  className="inline-flex items-center gap-3 hover:text-accent-ink transition-colors"
+                  className="inline-flex items-center gap-3 transition-colors"
                 >
-                  <Phone size={18} strokeWidth={1.5} className="shrink-0 text-accent-ink" />
+                  <Phone size={18} strokeWidth={1.5} className="shrink-0 text-muted-foreground" />
                   +91 74188 98911
                 </a>
               </li>
@@ -160,12 +160,14 @@ function ContactPage() {
                   strokeWidth="1.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="text-accent-ink mb-6"
+                  className="text-foreground mb-6"
                 >
                   <circle cx="24" cy="24" r="22" className="check-ring" />
                   <path d="M14 25 L21 32 L34 17" className="check-path" />
                 </svg>
-                <span className="label label-eyebrow text-accent-ink block mb-6">Received</span>
+                <span className="label label-eyebrow text-muted-foreground block mb-6">
+                  Received
+                </span>
                 <h2 className="font-display text-3xl md:text-4xl tracking-tighter mb-6">
                   Thank you.
                 </h2>
@@ -289,7 +291,7 @@ function Field({
       <span className="label text-muted-foreground block mb-3">
         {label}
         {required && (
-          <span className="text-accent-ink" aria-hidden="true">
+          <span className="text-muted-foreground" aria-hidden="true">
             {" *"}
           </span>
         )}
@@ -322,7 +324,7 @@ function TextArea({
       <span className="label text-muted-foreground block mb-3">
         {label}
         {required && (
-          <span className="text-accent-ink" aria-hidden="true">
+          <span className="text-muted-foreground" aria-hidden="true">
             {" *"}
           </span>
         )}

@@ -65,7 +65,7 @@ function AboutPage() {
 
         <div className="mt-16 md:mt-24 space-y-20 md:space-y-28">
           <Reveal className="max-w-3xl mx-auto text-center">
-            <span className="label label-eyebrow text-accent-ink block mb-6">Vision</span>
+            <span className="label label-eyebrow text-muted-foreground block mb-6">Vision</span>
             <p className="font-display text-3xl md:text-4xl leading-[1.15] tracking-tight text-pretty">
               To shape a world where every business is understood before it is noticed.
             </p>
@@ -78,7 +78,7 @@ function AboutPage() {
           </Reveal>
 
           <Reveal className="max-w-3xl mx-auto text-center">
-            <span className="label label-eyebrow text-accent-ink block mb-6">Mission</span>
+            <span className="label label-eyebrow text-muted-foreground block mb-6">Mission</span>
             <p className="font-display text-3xl md:text-4xl leading-[1.15] tracking-tight text-pretty">
               To help businesses communicate clearly, build trust, and grow with confidence.
             </p>
@@ -90,7 +90,7 @@ function AboutPage() {
           </Reveal>
 
           <Reveal className="max-w-3xl mx-auto text-center">
-            <span className="label label-eyebrow text-accent-ink block mb-6">Philosophy</span>
+            <span className="label label-eyebrow text-muted-foreground block mb-6">Philosophy</span>
             <p className="font-display text-3xl md:text-4xl leading-[1.15] tracking-tight text-pretty">
               Unfold believes every brand should have a distinct voice. Every voice should find its
               right audience.
@@ -139,28 +139,20 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* People Behind Unfold */}
-      <section className="py-16 md:py-24 px-6 border-t border-border bg-muted/60">
-        <div className="max-w-[1400px] mx-auto">
-          <div className="flex items-baseline justify-between mb-12">
-            <h2 className="label">People Behind Unfold</h2>
-            <span className="label text-muted-foreground">Portraits Coming Soon</span>
-          </div>
-          <div className="border-t border-border pt-14 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6">
-            {people.map((person, i) => (
-              <Reveal key={person.name} delay={i * 80}>
-                <figure>
-                  <div className="w-full aspect-[4/5] bg-background outline outline-1 -outline-offset-1 outline-black/5 flex items-center justify-center">
-                    <span className="label text-subtle">Portrait</span>
-                  </div>
-                  <figcaption className="pt-5">
-                    <h3 className="font-display text-2xl tracking-tight">{person.name}</h3>
-                    <p className="label text-muted-foreground mt-2">{person.role}</p>
-                  </figcaption>
-                </figure>
-              </Reveal>
+      {/* The team */}
+      <section className="py-16 md:py-24 px-6 border-t border-border">
+        <div className="max-w-[1400px] mx-auto grid grid-cols-12 gap-6">
+          <h2 className="col-span-12 lg:col-span-4 label text-muted-foreground">The team</h2>
+          <ul className="col-span-12 lg:col-span-7 lg:col-start-6 divide-y divide-border border-y border-border">
+            {people.map((person) => (
+              <li key={person.name} className="flex items-baseline justify-between gap-6 py-6">
+                <span className="font-display text-2xl md:text-3xl tracking-tight">
+                  {person.name}
+                </span>
+                <span className="label text-muted-foreground shrink-0">{person.role}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 

@@ -93,9 +93,11 @@ function ServicesPage() {
               <article className="grid grid-cols-12 gap-x-6 gap-y-3 md:gap-6 py-12 md:py-16 group">
                 {/* Catalogue index, set as a display figure so it reads at a
                     glance and sits level with the discipline it numbers. */}
-                <div className="col-span-12 md:col-span-1 index-numeral text-accent-ink">{s.n}</div>
+                <div className="col-span-12 md:col-span-1 index-numeral text-muted-foreground">
+                  {s.n}
+                </div>
                 <div className="col-span-12 md:col-span-5">
-                  <h2 className="font-display font-semibold text-3xl md:text-4xl tracking-tighter leading-[0.95] transition-colors duration-500 group-hover:text-accent-ink">
+                  <h2 className="font-display font-semibold text-3xl md:text-4xl tracking-tighter leading-[0.95] transition-colors duration-500">
                     {s.title}
                   </h2>
                 </div>
