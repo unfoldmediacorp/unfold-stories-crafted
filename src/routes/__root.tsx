@@ -12,8 +12,6 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL, studioJsonLd } from "../lib/site";
 import { CtaAnchor, CtaButton } from "../components/CtaButton";
-import { CustomCursor } from "../components/CustomCursor";
-import { LoadingScreen } from "../components/LoadingScreen";
 import { NotFound } from "../components/NotFound";
 import { PageTransition } from "../components/PageTransition";
 
@@ -125,8 +123,6 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
-      <LoadingScreen />
-      <CustomCursor />
       <PageTransition>
         <Outlet />
       </PageTransition>

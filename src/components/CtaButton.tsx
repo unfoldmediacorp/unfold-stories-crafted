@@ -1,26 +1,31 @@
 import { Link, type LinkProps } from "@tanstack/react-router";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
-import { useMagnetic } from "@/hooks/use-magnetic";
 
-type Variant = "solid" | "outline" | "ghost";
-type Size = "md" | "lg";
+type Variant = "solid" | "outline" | "ghost" | "light" | "outline-light";
+type Size = "sm" | "md" | "lg";
 
+// Pill controls in sentence case. Hover is a colour step; press is a small
+// scale down. Nothing travels.
 const base =
-  "group/cta relative inline-flex items-center gap-3 text-[13px] uppercase tracking-[0.22em] font-medium " +
-  "transition-[transform,background-color,color,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] " +
-  "hover:-translate-y-[1px] active:scale-[0.99] " +
-  "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "group/cta relative inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap " +
+  "transition-[background-color,color,border-color,transform] duration-200 ease-[cubic-bezier(0.32,0.72,0,1)] " +
+  "active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none";
 
 const sizes: Record<Size, string> = {
-  md: "px-8 py-3",
-  lg: "px-10 py-4",
+  sm: "h-9 px-4 text-sm",
+  md: "h-12 px-6 text-[15px]",
+  lg: "h-14 px-8 text-base",
 };
 
 const variants: Record<Variant, string> = {
-  solid: "bg-foreground text-background hover:bg-foreground/90",
+  solid: "bg-foreground text-background hover:bg-foreground/85",
   outline:
-    "border border-foreground/50 bg-transparent text-foreground hover:border-foreground hover:bg-foreground/5",
-  ghost: "text-foreground hover:opacity-70",
+    "border border-foreground/25 bg-transparent text-foreground hover:border-foreground/60 hover:bg-foreground/[0.04]",
+  ghost: "text-foreground hover:text-accent-ink",
+  // For dark surfaces: the hero film and the theatre band.
+  light: "bg-theatre-foreground text-theatre hover:bg-white",
+  "outline-light":
+    "border border-theatre-foreground/40 bg-transparent text-theatre-foreground hover:border-theatre-foreground hover:bg-theatre-foreground/10",
 };
 
 function Inner({ children, withArrow }: { children: ReactNode; withArrow: boolean }) {
@@ -30,7 +35,7 @@ function Inner({ children, withArrow }: { children: ReactNode; withArrow: boolea
       {withArrow && (
         <span
           aria-hidden="true"
-          className="inline-block translate-x-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:translate-x-1.5"
+          className="inline-block transition-transform duration-200 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover/cta:translate-x-0.5"
         >
           →
         </span>
@@ -68,15 +73,8 @@ export function CtaLink({
   children,
   ...rest
 }: CommonProps & LinkProps) {
-  const ref = useMagnetic<HTMLAnchorElement>();
   return (
-    <Link
-      ref={ref}
-      to={to}
-      data-cursor="button"
-      className={`${base} ${sizes[size]} ${variants[variant]} ${className}`}
-      {...rest}
-    >
+    <Link to={to} className={`${base} ${sizes[size]} ${variants[variant]} ${className}`} {...rest}>
       <Inner withArrow={withArrow}>{children}</Inner>
     </Link>
   );
@@ -90,14 +88,8 @@ export function CtaAnchor({
   children,
   ...rest
 }: CommonProps & AnchorHTMLAttributes<HTMLAnchorElement>) {
-  const ref = useMagnetic<HTMLAnchorElement>();
   return (
-    <a
-      ref={ref}
-      data-cursor="button"
-      className={`${base} ${sizes[size]} ${variants[variant]} ${className}`}
-      {...rest}
-    >
+    <a className={`${base} ${sizes[size]} ${variants[variant]} ${className}`} {...rest}>
       <Inner withArrow={withArrow}>{children}</Inner>
     </a>
   );
@@ -112,11 +104,8 @@ export function CtaButton({
   children,
   ...rest
 }: CommonProps & ButtonHTMLAttributes<HTMLButtonElement> & { loading?: boolean }) {
-  const ref = useMagnetic<HTMLButtonElement>();
   return (
     <button
-      ref={ref}
-      data-cursor="button"
       aria-busy={loading || undefined}
       className={`${base} ${sizes[size]} ${variants[variant]} ${className}`}
       {...rest}

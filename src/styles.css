@@ -31,6 +31,10 @@
   --color-ring: var(--ring);
   --color-paper: var(--paper);
   --color-subtle: var(--subtle);
+  --color-theatre: var(--theatre);
+  --color-theatre-foreground: var(--theatre-foreground);
+  --color-theatre-muted: var(--theatre-muted);
+  --color-theatre-line: var(--theatre-line);
 
   --font-display: "Playfair Display", ui-serif, Georgia, serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -80,6 +84,14 @@
   --border: #c7b7a940;
   --input: #c7b7a959;
   --ring: #ae9e8e;
+
+  /* Theatre band: the one dark surface on a page, the grading-suite room.
+     Text steps come from the same warm paper tone so the ramp stays one hue. */
+  --theatre: #110f0b;
+  --theatre-foreground: #f4f0ea;
+  /* 10.6:1 and 5.6:1 on the band */
+  --theatre-muted: #f4f0eab8;
+  --theatre-line: #f4f0ea1f;
 }
 
 @layer base {
@@ -106,21 +118,6 @@
     color: var(--color-accent-foreground);
   }
 
-  /* Custom cursor: hide native cursor only on precise-pointer devices. */
-  @media (pointer: fine) {
-    html.has-custom-cursor,
-    html.has-custom-cursor body,
-    html.has-custom-cursor * {
-      cursor: none !important;
-    }
-  }
-
-  .cursor-ring.cursor-press {
-    transform-origin: center;
-  }
-
-  /* The custom cursor replaces the native one, so keyboard focus is the only
-     remaining pointer for a lot of people. Make it unmissable. */
   :focus-visible {
     outline: 2px solid var(--color-foreground);
     outline-offset: 3px;
@@ -128,38 +125,39 @@
 }
 
 @layer components {
-  /* Mono label scale.
-     These carry every eyebrow, section marker and meta line on the site. They
-     were all hard-set to 10px, which is below a comfortable reading size for
-     uppercase mono at wide tracking, especially on a phone. Two tiers now,
-     both stepping up on larger screens. Tracking eases off as the size grows,
-     since wide letterspacing costs more legibility the bigger the type gets.
-
-     Colour is deliberately not set here, so `text-accent-ink`,
-     `text-muted-foreground` and friends still apply at the call site. */
+  /* Small labels: section eyebrows, meta lines, footer headings.
+     Sentence case in the interface face, no tracking. Colour is left to the
+     call site so `text-accent-ink` and friends still apply. */
   .label {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
     line-height: 1.45;
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
+    font-weight: 500;
+    letter-spacing: 0;
   }
 
-  /* Section openers: the tier that announces "Services", "Mission", "Process". */
   .label-eyebrow {
-    font-size: 0.8125rem;
-    letter-spacing: 0.26em;
-    font-weight: 500;
+    font-size: 0.875rem;
   }
 
   @media (min-width: 768px) {
     .label {
-      font-size: 0.8125rem;
+      font-size: 0.875rem;
     }
 
     .label-eyebrow {
       font-size: 0.9375rem;
     }
+  }
+
+  /* The signature: reel timecode, as it reads on an edit timeline. Used for
+     the process stages and nowhere else. */
+  .timecode {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
   }
 
   /* Editorial index numerals. The services list is a catalogue, so its
@@ -190,10 +188,9 @@
     background-color: var(--color-foreground);
     color: var(--color-background);
     padding: 0.75rem 1.25rem;
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: 9999px;
     transition: transform 300ms var(--ease-studio);
   }
 
@@ -204,8 +201,8 @@
 
   /* Hero title card.
      Each headline line rises out of its own mask, the way a title lifts into
-     frame; the film below opens from a letterbox slit like an aperture. The
-     masks carry bottom padding so Playfair descenders are not clipped. */
+     frame. This is the page's one entrance. The masks carry bottom padding so
+     Playfair descenders are not clipped. */
   .title-mask {
     display: block;
     overflow: hidden;
@@ -225,10 +222,104 @@
     .stage-rise {
       animation: stage-rise 900ms var(--ease-studio) both;
     }
+  }
+}
 
-    .stage-aperture {
-      animation: stage-aperture 1500ms var(--ease-studio) both;
-    }
+/* Process reel (home): the edit suite. `--p` is scroll progress 0 to 1 and
+   `--wipe` the grade wipe 0 to 1, both written by ProcessReel.tsx. Stage
+   looks are keyed off `data-stage` and cross-fade; everything continuous
+   rides the variables. */
+.reel {
+  --p: 0;
+  --wipe: 0;
+}
+
+.reel-raw,
+.reel-layer,
+.reel-sheet-cell,
+.reel-bar {
+  transition:
+    opacity 600ms var(--ease-studio),
+    filter 700ms var(--ease-studio),
+    transform 700ms var(--ease-studio);
+}
+
+/* The frame comes into focus as the work does. */
+.reel-raw {
+  filter: blur(26px) brightness(0.45) saturate(0.6);
+  /* Overscan so the blur never pulls in the monitor's black edge. */
+  transform: scale(1.15);
+}
+.reel:not([data-stage="0"]) .reel-raw {
+  transform: scale(1);
+}
+.reel[data-stage="1"] .reel-raw {
+  opacity: 0;
+}
+.reel[data-stage="2"] .reel-raw {
+  filter: grayscale(1) contrast(1.9) brightness(1.1);
+}
+.reel[data-stage="3"] .reel-raw,
+.reel[data-stage="4"] .reel-raw,
+.reel[data-stage="5"] .reel-raw {
+  /* Flat log: lifted blacks, little saturation. */
+  filter: saturate(0.3) contrast(0.62) brightness(1.12);
+}
+
+.reel-grade {
+  filter: saturate(1.12) contrast(1.06);
+  clip-path: inset(0 calc((1 - var(--wipe)) * 100%) 0 0);
+}
+
+.reel-layer {
+  opacity: 0;
+}
+.reel[data-stage="0"] [data-on~="0"],
+.reel[data-stage="1"] [data-on~="1"],
+.reel[data-stage="2"] [data-on~="2"],
+.reel[data-stage="3"] [data-on~="3"],
+.reel[data-stage="4"] [data-on~="4"],
+.reel[data-stage="5"] [data-on~="5"] {
+  opacity: 1;
+}
+
+.reel-sheet-cell {
+  opacity: 0;
+  transform: scale(0.94);
+}
+.reel[data-stage="1"] .reel-sheet-cell {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.reel-wipe {
+  transform: translateX(calc(var(--wipe) * 100%));
+}
+
+.reel-bar-top {
+  transform: translateY(-100%);
+}
+.reel-bar-bottom {
+  transform: translateY(100%);
+}
+.reel[data-stage="5"] .reel-bar {
+  transform: translateY(0);
+}
+
+.reel-playhead {
+  transform: translateX(calc(var(--p) * 100%));
+}
+
+.reel-played {
+  clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-raw,
+  .reel-layer,
+  .reel-sheet-cell,
+  .reel-bar {
+    transition: none;
   }
 }
 
@@ -584,13 +675,3 @@
   }
 }
 
-@keyframes stage-aperture {
-  from {
-    clip-path: inset(48% 0 48% 0);
-    opacity: 0.35;
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-    opacity: 1;
-  }
-}

@@ -1,8 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
-import { Reveal } from "@/components/Reveal";
-import { TextDecode } from "@/components/TextDecode";
 import { CtaLink } from "@/components/CtaButton";
+import { ProcessReel } from "@/components/ProcessReel";
 import heroImg from "@/assets/hero.jpg";
 import { BackgroundVideo } from "@/components/BackgroundVideo";
 import { absoluteUrl } from "@/lib/site";
@@ -47,35 +46,37 @@ const services = [
 ] as const;
 
 // The six canonical stages. Keep in step with src/routes/process.tsx, which
-// carries the long-form version of each one.
+// carries the long-form version of each one. Each stage is stamped with the
+// program timecode it starts on: one minute per stage from 01:00:00:00, the
+// conventional program start on an edit timeline.
 const process = [
   {
-    key: "i",
+    tc: "01:00:00:00",
     title: "Discovery",
     body: "We listen. To the business, the founder, the audience, the reason this film needs to exist.",
   },
   {
-    key: "ii",
+    tc: "01:01:00:00",
     title: "Research",
     body: "Category, audience and history. The ideas that survive on set were resolved long before it.",
   },
   {
-    key: "iii",
+    tc: "01:02:00:00",
     title: "Creative Development",
     body: "A single-minded narrative: the throughline that every frame will serve.",
   },
   {
-    key: "iv",
+    tc: "01:03:00:00",
     title: "Production",
     body: "Considered direction, cinematic capture, natural light and human moments.",
   },
   {
-    key: "v",
+    tc: "01:04:00:00",
     title: "Editing",
     body: "Edit, colour, sound. The quiet craft where a film finds its final voice.",
   },
   {
-    key: "vi",
+    tc: "01:05:00:00",
     title: "Delivery",
     body: "Master files, cut-downs, and a release plan built for the platforms that matter.",
   },
@@ -84,36 +85,9 @@ const process = [
 function HomePage() {
   return (
     <PageShell>
-      {/* Hero */}
-      <header className="relative px-6 pt-12 pb-16 md:pb-24 overflow-hidden">
-        <div className="max-w-[1400px] mx-auto grid grid-cols-12 gap-4 md:gap-6 items-end">
-          <h1 className="col-span-12 lg:col-span-8 font-display font-semibold text-[clamp(2.75rem,7vw,5.75rem)] leading-[0.9] tracking-tight">
-            <span className="title-mask">
-              <em className="title-line font-normal">
-                <TextDecode text="Unfolding" delay={700} />
-              </em>
-            </span>
-            <span className="title-mask">
-              <span className="title-line [animation-delay:120ms]">Your Vision.</span>
-            </span>
-          </h1>
-          <div className="col-span-12 lg:col-span-4 lg:col-start-9 mt-10 lg:mt-0 stage-rise [animation-delay:520ms]">
-            <p className="text-lg md:text-xl leading-[1.65] text-pretty mb-10 max-w-md text-muted-foreground">
-              We are an advertising and creative studio built for the clarity and craft of your
-              business.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <CtaLink to="/contact" withArrow>
-                Start a Project
-              </CtaLink>
-              <CtaLink to="/process" variant="outline">
-                Explore Our Process
-              </CtaLink>
-            </div>
-          </div>
-        </div>
-
-        <figure className="relative w-full aspect-[21/9] mt-12 md:mt-16 overflow-hidden bg-muted outline outline-1 -outline-offset-1 outline-black/5 stage-aperture [animation-delay:340ms]">
+      {/* Hero: the film, full bleed, with the title set on its darker lower third */}
+      <header className="relative isolate h-[calc(100svh-4rem)] min-h-[36rem] max-h-[60rem] overflow-hidden bg-theatre text-theatre-foreground">
+        <div className="absolute inset-0 -z-10">
           <BackgroundVideo
             asset="hero"
             poster={heroImg}
@@ -121,107 +95,102 @@ function HomePage() {
             priority
             className="h-full w-full"
           />
-          <div className="pointer-events-none absolute inset-0 bg-black/10" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-background" />
-        </figure>
+        </div>
+        {/* A tone shift inside the one neutral, so the title reads on any frame */}
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-theatre via-theatre/40 to-theatre/0" />
+
+        <div className="h-full max-w-[1400px] mx-auto px-6 pb-12 md:pb-16 grid grid-cols-12 gap-6 content-end">
+          <h1 className="col-span-12 lg:col-span-8 font-display font-normal text-[clamp(3.5rem,9vw,8.5rem)] leading-[0.92] tracking-[-0.02em]">
+            <span className="title-mask">
+              <em className="title-line">Unfolding</em>
+            </span>
+            <span className="title-mask">
+              <span className="title-line [animation-delay:120ms]">Your Vision.</span>
+            </span>
+          </h1>
+          <div className="col-span-12 lg:col-span-4 self-end stage-rise [animation-delay:420ms]">
+            <p className="text-lg leading-relaxed text-pretty text-theatre-muted max-w-sm mb-8">
+              We are an advertising and creative studio built for the clarity and craft of your
+              business.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <CtaLink to="/contact" variant="light">
+                Start a project
+              </CtaLink>
+              <CtaLink to="/process" variant="outline-light">
+                Explore our process
+              </CtaLink>
+            </div>
+          </div>
+        </div>
       </header>
 
-      {/* Who We Are */}
-      <section className="py-24 md:py-32 px-6 border-y border-border">
-        <Reveal className="max-w-3xl mx-auto text-center">
-          <p className="font-display text-2xl md:text-3xl leading-snug text-pretty">
-            Unfold Media Corp is built under one single conviction: that every brand has a vision, a
-            purpose and a story to tell. We help them say it with purpose and craft.
-          </p>
-        </Reveal>
+      {/* Who we are: one idea, one screen */}
+      <section className="px-6 py-32 md:py-48">
+        <p className="max-w-5xl mx-auto text-center font-display text-[clamp(1.875rem,3.6vw,3.25rem)] leading-[1.2] tracking-[-0.01em] text-balance">
+          Unfold Media Corp is built under one single conviction: that every brand has a vision, a
+          purpose and a story to tell. We help them say it with purpose and craft.
+        </p>
       </section>
 
-      {/* Services & Process split */}
-      <section className="grid lg:grid-cols-2 border-b border-border">
-        <div className="p-6 md:p-12 lg:border-r border-border">
-          <div className="flex items-baseline justify-between mb-12">
-            <h2 className="label">Services</h2>
+      {/* Services */}
+      <section className="px-6 pb-32 md:pb-48">
+        <div className="max-w-[1400px] mx-auto">
+          <div className="flex items-end justify-between gap-6 mb-12 md:mb-16">
+            <h2 className="font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-none tracking-[-0.02em]">
+              Services
+            </h2>
             <Link
               to="/services"
-              className="label text-muted-foreground hover:text-accent-ink transition-colors"
+              className="text-[15px] text-accent-ink transition-colors duration-200 hover:text-foreground"
             >
-              All
+              All services
             </Link>
           </div>
-          <ul>
-            {services.map((s, i) => (
-              <Reveal key={s} delay={i * 60}>
-                <li className="flex justify-between items-baseline border-b border-border py-5 group">
-                  <span className="font-display text-2xl md:text-3xl transition-colors duration-300 group-hover:text-accent-ink">
-                    {s}
-                  </span>
-                </li>
-              </Reveal>
+          <ul className="grid md:grid-cols-2 md:gap-x-12 border-b border-border">
+            {services.map((s) => (
+              <li
+                key={s}
+                className="border-t border-border py-6 md:py-8 font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-tight"
+              >
+                {s}
+              </li>
             ))}
           </ul>
         </div>
-
-        <div className="p-6 md:p-12 bg-muted/60">
-          <div className="flex items-baseline justify-between mb-12">
-            <h2 className="label">The Methodology</h2>
-            <Link
-              to="/process"
-              className="label text-muted-foreground hover:text-accent-ink transition-colors"
-            >
-              Full process
-            </Link>
-          </div>
-          <div className="space-y-10">
-            {process.map((p, i) => (
-              <Reveal key={p.key} delay={i * 80}>
-                <div className="flex gap-6">
-                  <span className="label text-accent-ink pt-0.5 w-10 shrink-0">{p.key}.</span>
-                  <div>
-                    <h4 className="font-bold text-sm uppercase tracking-tighter mb-2">{p.title}</h4>
-                    <p className="text-sm text-muted-foreground leading-relaxed max-w-sm">
-                      {p.body}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
       </section>
 
-      {/* Selected Work: teaser for the archive, which is still in production */}
-      <section className="py-24 md:py-40 px-6">
-        <div className="max-w-[1400px] mx-auto">
-          <div className="flex flex-wrap gap-x-8 gap-y-4 justify-between items-end mb-12">
-            <h2 className="font-display font-semibold text-3xl md:text-4xl tracking-tighter">
-              Selected Work
-            </h2>
+      <ProcessReel stages={process} />
+
+      {/* Selected work: teaser for the archive, which is still in production */}
+      <section className="px-6 py-32 md:py-48">
+        <div className="max-w-[1400px] mx-auto grid grid-cols-12 gap-6 items-end">
+          <h2 className="col-span-12 md:col-span-7 font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-none tracking-[-0.02em]">
+            Selected work
+          </h2>
+          <div className="col-span-12 md:col-span-4 md:col-start-9">
+            <p className="text-[17px] text-muted-foreground leading-relaxed text-pretty mb-6">
+              Until then, the process page is the most honest account of how the work gets made, and
+              the fastest way to judge whether we are right for yours.
+            </p>
             <Link
               to="/work"
-              className="label text-muted-foreground hover:text-accent-ink transition-colors"
+              className="text-[15px] text-accent-ink transition-colors duration-200 hover:text-foreground"
             >
               The archive
             </Link>
           </div>
-          <Reveal className="border-t border-border pt-14 grid grid-cols-12 gap-6">
-            <p className="col-span-12 md:col-span-4 md:col-start-9 text-sm text-muted-foreground leading-relaxed">
-              Until then, the process page is the most honest account of how the work gets made, and
-              the fastest way to judge whether we are right for yours.
-            </p>
-          </Reveal>
         </div>
       </section>
 
       {/* Final CTA */}
-      <section className="py-32 md:py-48 px-6 text-center">
-        <Reveal className="max-w-4xl mx-auto">
-          <h2 className="font-display font-semibold text-3xl md:text-5xl mb-14 tracking-tighter leading-[0.95]">
-            Let's tell your story.
-          </h2>
-          <CtaLink to="/contact" size="lg">
-            Start Your Project
-          </CtaLink>
-        </Reveal>
+      <section className="px-6 pt-16 pb-32 md:pb-48 text-center">
+        <h2 className="font-display text-[clamp(3rem,7vw,6rem)] leading-[0.95] tracking-[-0.02em] mb-12">
+          Let&apos;s tell your story.
+        </h2>
+        <CtaLink to="/contact" size="lg" withArrow>
+          Start your project
+        </CtaLink>
       </section>
     </PageShell>
   );
